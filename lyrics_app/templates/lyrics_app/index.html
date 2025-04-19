@@ -1,0 +1,64 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyrics Finder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'lyrics_app/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lyrics Finder</h1>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for song lyrics...">
+                <button id="search-button">Search</button>
+                <button id="voice-button" title="Search with voice">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+            <div id="voice-status">Microphone off</div>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-button active" data-tab="results">Results</button>
+                <button class="tab-button" data-tab="history">History</button>
+                <button class="tab-button" data-tab="favorites">Favorites</button>
+            </div>
+
+            <div id="results-tab" class="tab-content active">
+                <div id="search-results">
+                    <p class="initial-message">Search for song lyrics above or use voice search.</p>
+                </div>
+                <div id="lyrics-display" class="hidden">
+                    <button id="back-button">← Back to results</button>
+                    <div id="lyrics-content"></div>
+                    <button id="save-favorite" class="hidden">Save as favorite</button>
+                </div>
+            </div>
+
+            <div id="history-tab" class="tab-content">
+                <h2>Search History</h2>
+                <ul id="history-list"></ul>
+            </div>
+
+            <div id="favorites-tab" class="tab-content">
+                <h2>Favorite Lyrics</h2>
+                <div id="favorites-list"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Lyrics Finder App - Created with Django and Python</p>
+        </footer>
+    </div>
+
+    {% csrf_token %}
+    <script src="{% static 'lyrics_app/js/app.js' %}"></script>
+</body>
+</html>
